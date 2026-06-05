@@ -1,0 +1,5 @@
+Write a Python function to reverse a string.
+Explain the information cascade effect in social networks.
+Review a proposed machine learning experiment and identify possible leakage risks.
+Compare dynamic graph neural networks and static graph neural networks for stock return ranking.
+Draft a concise project README section explaining API/CLI hybrid model access.

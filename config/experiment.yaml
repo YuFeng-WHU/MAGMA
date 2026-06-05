@@ -1,0 +1,39 @@
+# MAGMA Ablation Experiment Configuration
+# Run with: python -m magma.experiment.ablation --config config/experiment.yaml --tasks tasks.txt
+
+ablation_groups:
+
+  - name: "baseline_claude_only"
+    description: "Single agent baseline — Claude alone"
+    supervisor: claude
+    agents: [claude]
+
+  - name: "baseline_codex_only"
+    description: "Single agent baseline — Codex alone"
+    supervisor: claude
+    agents: [codex]
+
+  - name: "claude_codex"
+    description: "Classic two-agent pair"
+    supervisor: claude
+    agents: [claude, codex]
+
+  - name: "codex_as_supervisor"
+    description: "Test Codex in supervisor role"
+    supervisor: codex
+    agents: [claude, codex]
+
+  - name: "claude_qwen"
+    description: "Claude + Qwen (strong on math/Chinese)"
+    supervisor: claude
+    agents: [claude, qwen]
+
+  - name: "full_team_no_deepseek"
+    description: "Claude + Codex + Qwen (analysis tasks)"
+    supervisor: claude
+    agents: [claude, codex, qwen]
+
+  - name: "full_team_code_task"
+    description: "All four agents (code task — DeepSeek eligible)"
+    supervisor: claude
+    agents: [claude, codex, qwen, deepseek]

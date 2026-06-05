@@ -1,0 +1,131 @@
+# MAGMA Agent Registry
+# Capability scores are configurable priors. Tune them for your own benchmarks.
+# Scale: 0.0 (weakest) → 1.0 (strongest)
+
+agents:
+
+  claude:
+    display_name: "Claude"
+    type: hybrid
+    api:
+      provider: anthropic
+      base_url: "https://api.anthropic.com/v1"
+      model: "claude-sonnet-4-5"
+      api_key_env: ANTHROPIC_API_KEY
+    cli:
+      command: claude
+      args: ["-p"]
+    priority: 1.0
+    allowed_as_supervisor: true
+    default_supervisor: true
+    hard_restrictions: []
+    task_type_whitelist: []          # empty = no restriction
+    capabilities:
+      code:      0.85
+      analysis:  0.95
+      writing:   0.95
+      math:      0.80
+      chinese:   0.75
+      reasoning: 0.95
+      synthesis: 0.98
+
+  codex:
+    display_name: "Codex / OpenAI"
+    type: hybrid
+    api:
+      provider: openai_compatible
+      base_url: "https://api.openai.com/v1"
+      model: "gpt-4.1"
+      api_key_env: OPENAI_API_KEY
+    cli:
+      command: codex
+      mode: codex_exec
+      args: ["--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only"]
+    priority: 1.0
+    allowed_as_supervisor: true
+    default_supervisor: false
+    hard_restrictions: []
+    task_type_whitelist: []
+    capabilities:
+      code:      0.95
+      analysis:  0.70
+      writing:   0.60
+      math:      0.75
+      chinese:   0.50
+      reasoning: 0.75
+      synthesis: 0.60
+
+  qwen:
+    display_name: "Qwen"
+    type: api
+    provider: openai_compatible
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model: "qwen-plus"
+    api_key_env: QWEN_API_KEY
+    priority: 0.9
+    allowed_as_supervisor: false
+    default_supervisor: false
+    hard_restrictions: []
+    task_type_whitelist: []
+    capabilities:
+      code:      0.80
+      analysis:  0.85
+      writing:   0.85
+      math:      0.97
+      chinese:   0.95
+      reasoning: 0.88
+      synthesis: 0.80
+
+  deepseek:
+    display_name: "DeepSeek"
+    type: api
+    provider: openai_compatible
+    base_url: "https://api.deepseek.com/v1"
+    model: "deepseek-chat"
+    api_key_env: DEEPSEEK_API_KEY
+    priority: 0.8
+    allowed_as_supervisor: false
+    default_supervisor: false
+    # Conservative default: keep code-focused agents away from factual synthesis
+    # until you have benchmark evidence for your model/version.
+    hard_restrictions:
+      - no_factual_analysis
+      - no_research_claims
+      - no_synthesis
+    task_type_whitelist:
+      - code
+      - debugging
+      - code_review
+    capabilities:
+      code:      0.95
+      analysis:  0.25
+      writing:   0.35
+      math:      0.80
+      chinese:   0.65
+      reasoning: 0.45
+      synthesis: 0.20
+
+  glm:
+    display_name: "GLM"
+    type: api
+    provider: openai_compatible
+    base_url: "https://open.bigmodel.cn/api/paas/v4"
+    model: "glm-4-plus"
+    api_key_env: GLM_API_KEY
+    priority: 0.9
+    allowed_as_supervisor: false
+    default_supervisor: false
+    hard_restrictions: []
+    task_type_whitelist: []
+    capabilities:
+      code:      0.90
+      analysis:  0.82
+      writing:   0.80
+      math:      0.78
+      chinese:   0.92
+      reasoning: 0.85
+      synthesis: 0.75
+
+# Performance history (auto-updated by experiment/logger.py)
+# Format: agent_id -> task_type -> [score, score, ...]
+performance_history: {}
